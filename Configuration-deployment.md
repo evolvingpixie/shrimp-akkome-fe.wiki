@@ -1,7 +1,17 @@
 # Akkoma-fe for Iceshrimp.NET
 ## Overview
 This package is intended to be hosted on it's own (sub)domain, but the example should be able to be adjusted to host on same domain as Iceshrimp.Net. The basic setup is to configure the various nodeinfo and /api endpoints to be sent to the iceshrimp upstream and the rest to the akkome-fe.
-
+If running the container, set the environment variable `AKKOMACONFIG__SERVER` to your api servers address.
+example:
+`docker run -d -e AKKOMACONFIG__SERVER="https://shrimp1.dev.thetransagenda.gay" -p 8080:80 ghcr.io/evolvingpixie/shrimp-akkoma-fe:latest`
+or for k8s:
+```yaml
+          env:
+          - name: AKKOMACONFIG__SERVER
+            value: "https://shrimp1.dev.thetransagenda.gay"
+```
+If not running in a container, or builder your own, modify `/static/config.json` to include `"server":"<api server address>"`.
+This is so that the oauth2 login flow functions properly.
 
 ## nginx.conf example (needs tested/verified)
 
